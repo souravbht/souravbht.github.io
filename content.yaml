@@ -101,22 +101,19 @@ experience:
     period: "Oct 2025 – Present"
     current: true
     positions:
-      - role: "GenAI Research Director"
+      - role: "Generative AI Research Director"
         period: "Oct 2025 – Present"
         bullets:
           - >
-            Founded and now lead the Chief AI Research Office at NatWest Group, setting
+            Founding member of the Chief AI Research Office at NatWest Group, setting
             the research agenda for Conversational AI in banking — covering text, audio,
             and embodied intelligence.
           - >
-            Manage a team of 12 researchers working on LLMs, fine-tuning via supervised
-            and reinforcement learning, RL optimisation, and low-latency inference.
+            Manage a large team of researchers and engineers working on LLMs, fine-tuning via supervised
+            and reinforcement learning, RL optimisation, Evaluation and low-latency inference.
           - >
             Drive the long-term GenAI strategy end-to-end: from research roadmap through
             to production deployment, working across product, engineering, and risk.
-          - >
-            Build university and industry research partnerships to advance responsible,
-            enterprise-grade conversational AI.
 
   - company: "Samsung AI Center"
     location: "Cambridge, UK"
