@@ -178,7 +178,6 @@ def build_hero(profile: dict, social: dict) -> str:
 
     # --- CTA buttons ---------------------------------------------------------
     cta_primary   = profile.get("cta_primary",   {"href": "#contact", "label": "Get in Touch"})
-    cta_secondary = profile.get("cta_secondary", {"href": "resume.pdf", "label": "Download CV"})
 
     return f"""
   <!-- ===================== HERO / ABOUT ===================== -->
@@ -207,10 +206,6 @@ def build_hero(profile: dict, social: dict) -> str:
             <a href="{e(cta_primary["href"])}" class="btn btn-primary">
               {render_icon_svg(ICON_BRIEFCASE, size=14)}
               {e(cta_primary["label"])}
-            </a>
-            <a href="{e(cta_secondary["href"])}" class="btn btn-outline" download>
-              {render_icon_svg(ICON_DOWNLOAD, size=14)}
-              {e(cta_secondary["label"])}
             </a>
           </div>
 

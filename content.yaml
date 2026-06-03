@@ -47,9 +47,6 @@ profile:
   cta_primary:
     label: "View Experience"
     href: "#experience"
-  cta_secondary:
-    label: "Download CV"
-    href: "Sourav_Bhattacharya_CV.pdf"
 
   # Social / contact links
   social:
