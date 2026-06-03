@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sourav Bhattacharya — AI Researcher &amp; Technology Leader</title>
+  <meta name="description" content="Personal website of Sourav Bhattacharya — AI Researcher &amp; Technology Leader with 12+ years of industry experience. Currently GenAI Research Director at NatWest Group.
+" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ---- Reset & base ---- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ---- Design tokens ---- */
+    :root {
+      --color-bg:           #ffffff;
+      --color-bg-subtle:    #f8f9fa;
+      --color-border:       #e9ecef;
+      --color-text:         #212529;
+      --color-text-muted:   #6c757d;
+      --color-accent:       #2563eb;
+      --color-accent-light: #dbeafe;
+      --color-accent-dark:  #1d4ed8;
+      --font-sans:  'Inter', system-ui, sans-serif;
+      --font-mono:  'JetBrains Mono', monospace;
+      --radius-sm:  4px;
+      --radius-md:  8px;
+      --radius-lg:  16px;
+      --shadow-sm:  0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+      --shadow-md:  0 4px 12px rgba(0,0,0,.08);
+      --shadow-lg:  0 12px 32px rgba(0,0,0,.1);
+      --transition: 220ms ease;
+      --max-w:      920px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--color-text);
+      background: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    .section { padding: 96px 0; }
+    .section--alt { background: var(--color-bg-subtle); }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 12px; font-weight: 500;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--color-accent); margin-bottom: 12px;
+    }
+    .section-title  { font-size: clamp(24px,4vw,32px); font-weight: 700; margin-bottom: 16px; }
+    .section-desc   { font-size: 17px; color: var(--color-text-muted); max-width: 580px; margin-bottom: 56px; }
+    a { color: var(--color-accent); text-decoration: none; transition: color var(--transition); }
+    a:hover { color: var(--color-accent-dark); }
+
+    /* ---- Navigation ---- */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .nav.scrolled { border-bottom-color: var(--color-border); box-shadow: var(--shadow-sm); }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 24px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--color-text); }
+    .nav-logo span { color: var(--color-accent); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--color-text-muted); }
+    .nav-links a:hover { color: var(--color-text); }
+    .nav-cta {
+      font-size: 14px !important; font-weight: 600 !important;
+      color: var(--color-accent) !important;
+      border: 1.5px solid var(--color-accent) !important;
+      padding: 6px 16px; border-radius: var(--radius-md);
+      transition: background var(--transition), color var(--transition) !important;
+    }
+    .nav-cta:hover { background: var(--color-accent) !important; color: #fff !important; }
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px; background: none; border: none;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--color-text); border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-mobile {
+      display: none; flex-direction: column; padding: 8px 24px 16px;
+      border-top: 1px solid var(--color-border); background: rgba(255,255,255,.96);
+    }
+    .nav-mobile a {
+      font-size: 15px; font-weight: 500; color: var(--color-text-muted);
+      padding: 10px 0; border-bottom: 1px solid var(--color-border);
+    }
+    .nav-mobile a:last-child { border-bottom: none; }
+    .nav-mobile.open { display: flex; }
+
+    /* ---- Hero ---- */
+    #about { padding-top: 140px; padding-bottom: 96px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+    .hero-eyebrow  { font-family: var(--font-mono); font-size: 14px; color: var(--color-accent); margin-bottom: 16px; }
+    .hero-name     { font-size: clamp(36px,6vw,52px); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 12px; }
+    .hero-name span { color: var(--color-accent); }
+    .hero-title    { font-size: 18px; font-weight: 500; color: var(--color-text-muted); margin-bottom: 8px; }
+    .hero-location {
+      font-family: var(--font-mono); font-size: 13px; color: var(--color-text-muted);
+      margin-bottom: 22px; display: flex; align-items: center; gap: 6px;
+    }
+    .hero-stats    { display: flex; gap: 28px; margin-bottom: 24px; flex-wrap: wrap; }
+    .hero-stat     { display: flex; flex-direction: column; gap: 2px; }
+    .hero-stat-value { font-size: 22px; font-weight: 700; color: var(--color-accent); line-height: 1; }
+    .hero-stat-label { font-size: 12px; color: var(--color-text-muted); }
+    .hero-bio      { font-size: 15.5px; color: var(--color-text-muted); max-width: 540px; margin-bottom: 32px; line-height: 1.75; }
+    .hero-actions  { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 600; padding: 10px 22px;
+      border-radius: var(--radius-md); text-decoration: none;
+      transition: all var(--transition); cursor: pointer; border: none;
+    }
+    .btn-primary { background: var(--color-accent); color: #fff; }
+    .btn-primary:hover {
+      background: var(--color-accent-dark); color: #fff;
+      box-shadow: 0 4px 14px rgba(37,99,235,.35); transform: translateY(-1px);
+    }
+    .btn-outline { background: transparent; color: var(--color-text); border: 1.5px solid var(--color-border); }
+    .btn-outline:hover { border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-1px); }
+    .hero-avatar {
+      width: 225px; height: 225px; border-radius: 50%; overflow: hidden;
+      border: 3px solid var(--color-border); flex-shrink: 0;
+      background: var(--color-bg-subtle); display: flex; align-items: center; justify-content: center;
+    }
+    .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-avatar-placeholder { font-size: 64px; line-height: 1; user-select: none; }
+    .hero-social   { display: flex; gap: 12px; margin-top: 28px; }
+    .social-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: var(--radius-md);
+      border: 1.5px solid var(--color-border); color: var(--color-text-muted);
+      transition: all var(--transition);
+    }
+    .social-link:hover {
+      border-color: var(--color-accent); color: var(--color-accent);
+      background: var(--color-accent-light); transform: translateY(-2px);
+    }
+    .social-link svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ---- Skills ---- */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 16px; }
+    .skill-card {
+      background: var(--color-bg); border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md); padding: 20px; transition: all var(--transition);
+    }
+    .skill-card:hover { border-color: var(--color-accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .skill-card-category {
+      font-size: 11px; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--color-accent); margin-bottom: 10px;
+    }
+    .skill-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .skill-tags    { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-tag {
+      font-family: var(--font-mono); font-size: 11px;
+      background: var(--color-bg-subtle); border: 1px solid var(--color-border);
+      color: var(--color-text-muted); padding: 2px 8px; border-radius: var(--radius-sm);
+    }
+
+    /* ---- Experience timeline ---- */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+      width: 2px; background: var(--color-border); border-radius: 2px;
+    }
+    /* Company block */
+    .timeline-item { position: relative; padding-bottom: 48px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute; left: -34px; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--color-accent); border: 2px solid var(--color-bg);
+      box-shadow: 0 0 0 2px var(--color-accent);
+    }
+    .timeline-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+    .timeline-period { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); }
+    .timeline-badge {
+      font-size: 11px; font-weight: 600;
+      background: var(--color-accent-light); color: var(--color-accent);
+      padding: 2px 10px; border-radius: 999px;
+    }
+    /* Company header: logo + name/location */
+    .timeline-company-header {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    }
+    .timeline-company-logo {
+      width: 80px; height: 80px; object-fit: contain;
+      border-radius: 8px; border: 1px solid var(--color-border);
+      background: #fff; flex-shrink: 0;
+    }
+    .timeline-company-header > div { display: flex; flex-direction: column; }
+    .timeline-company-name     { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+    .timeline-company-location { font-size: 13px; color: var(--color-text-muted); }
+    /* Positions container — left border ties roles to the company */
+    .timeline-positions {
+      display: flex; flex-direction: column; gap: 16px;
+      border-left: 2px solid var(--color-accent-light);
+      padding-left: 16px; margin-left: 4px;
+    }
+    /* Individual role within a company */
+    .timeline-position { display: flex; flex-direction: column; gap: 6px; }
+    .timeline-position-header {
+      display: flex; align-items: baseline;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .timeline-role {
+      font-size: 15px; font-weight: 600; color: var(--color-text);
+    }
+    .timeline-position-period {
+      font-family: var(--font-mono); font-size: 11px;
+      color: var(--color-text-muted); white-space: nowrap;
+    }
+    /* Bullet points */
+    .timeline-bullets { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+    .timeline-bullets li {
+      font-size: 13.5px; color: var(--color-text-muted); line-height: 1.6;
+      padding-left: 14px; position: relative;
+    }
+    .timeline-bullets li::before { content: '–'; position: absolute; left: 0; color: var(--color-accent); }
+
+    /* ---- Education ---- */
+    .edu-list { display: flex; flex-direction: column; gap: 24px; max-width: 720px; }
+    .edu-item  { display: flex; gap: 24px; align-items: flex-start; }
+    .edu-year  {
+      font-family: var(--font-mono); font-size: 13px; color: var(--color-accent);
+      font-weight: 600; white-space: nowrap; min-width: 40px; padding-top: 2px;
+    }
+    .edu-body  { display: flex; flex-direction: column; gap: 2px; }
+    .edu-degree      { font-size: 16px; font-weight: 700; color: var(--color-text); }
+    .edu-institution { font-size: 13.5px; color: var(--color-text-muted); }
+    .edu-location    { color: var(--color-text-muted); }
+    .edu-detail      { font-size: 13px; color: var(--color-text-muted); font-style: italic; margin-top: 2px; }
+
+    /* ---- Research highlights ---- */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 24px; }
+    .project-card {
+      background: var(--color-bg); border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg); padding: 28px;
+      display: flex; flex-direction: column; gap: 12px; transition: all var(--transition);
+    }
+    .project-card:hover { border-color: var(--color-accent); box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .project-icon  { font-size: 26px; line-height: 1; }
+    .project-title { font-size: 16px; font-weight: 600; }
+    .project-desc  { font-size: 14px; color: var(--color-text-muted); line-height: 1.65; flex: 1; }
+    .project-tech  { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tech-tag {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      background: var(--color-accent-light); color: var(--color-accent);
+      padding: 3px 9px; border-radius: var(--radius-sm);
+    }
+
+    /* ---- Publications ---- */
+    .pub-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+    .pub-search {
+      font-family: var(--font-sans); font-size: 14px;
+      color: var(--color-text); background: var(--color-bg);
+      border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
+      padding: 8px 14px; outline: none; flex: 1; min-width: 200px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .pub-search:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+    .pub-filter-btn {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      padding: 6px 14px; border-radius: 999px;
+      border: 1.5px solid var(--color-border); background: var(--color-bg);
+      color: var(--color-text-muted); cursor: pointer; transition: all var(--transition); white-space: nowrap;
+    }
+    .pub-filter-btn:hover, .pub-filter-btn.active {
+      background: var(--color-accent); border-color: var(--color-accent); color: #fff;
+    }
+    .pub-count { font-family: var(--font-mono); font-size: 12px; color: var(--color-text-muted); margin-left: auto; white-space: nowrap; }
+    .pub-year-group { margin-bottom: 36px; }
+    .pub-year-heading {
+      font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+      color: var(--color-accent); letter-spacing: .06em;
+      margin-bottom: 14px; padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--color-border);
+    }
+    .pub-list { display: flex; flex-direction: column; gap: 10px; }
+    .pub-item {
+      background: var(--color-bg); border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md); padding: 16px 20px;
+      border-left: 3px solid var(--color-accent); transition: all var(--transition);
+    }
+    .pub-item:hover { box-shadow: var(--shadow-md); transform: translateX(3px); }
+    .pub-title   { font-size: 14px; font-weight: 600; margin-bottom: 4px; line-height: 1.5; }
+    .pub-authors { font-size: 12.5px; color: var(--color-text-muted); margin-bottom: 8px; line-height: 1.5; }
+    .pub-authors strong { color: var(--color-text); }
+    .pub-meta    { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pub-venue {
+      display: inline-flex; align-items: center;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      background: var(--color-accent-light); color: var(--color-accent);
+      padding: 2px 10px; border-radius: 999px;
+    }
+    .pub-award {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600;
+      background: #fef3c7; color: #92400e;
+      padding: 2px 10px; border-radius: 999px;
+    }
+    .pub-empty { font-size: 14px; color: var(--color-text-muted); padding: 32px 0; text-align: center; display: none; }
+    .scholar-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; margin-top: 32px; }
+
+    /* ---- Contact ---- */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+    .contact-info h3 { font-size: 20px; font-weight: 600; margin-bottom: 12px; }
+    .contact-info p  { font-size: 15px; color: var(--color-text-muted); margin-bottom: 28px; }
+    .contact-detail  { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--color-text-muted); margin-bottom: 14px; }
+    .contact-detail svg {
+      width: 16px; height: 16px; flex-shrink: 0;
+      fill: none; stroke: var(--color-accent); stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .contact-form    { display: flex; flex-direction: column; gap: 18px; }
+    .form-row        { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-group      { display: flex; flex-direction: column; gap: 6px; }
+    .form-label      { font-size: 13px; font-weight: 500; }
+    .form-input, .form-textarea {
+      font-family: var(--font-sans); font-size: 14px;
+      color: var(--color-text); background: var(--color-bg);
+      border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
+      padding: 10px 14px; outline: none; resize: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+    .form-textarea   { min-height: 120px; }
+    .form-status     { font-size: 13px; padding: 10px 14px; border-radius: var(--radius-md); display: none; }
+    .form-status.success { background: #d1fae5; color: #065f46; display: block; }
+    .form-status.error   { background: #fee2e2; color: #991b1b; display: block; }
+
+    /* ---- Footer ---- */
+    .footer { border-top: 1px solid var(--color-border); padding: 32px 0; }
+    .footer-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy  { font-size: 13px; color: var(--color-text-muted); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 13px; color: var(--color-text-muted); }
+    .footer-links a:hover { color: var(--color-accent); }
+
+    /* ---- Scroll-reveal animation ---- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 500ms ease, transform 500ms ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ---- Responsive breakpoints ---- */
+    @media (max-width: 768px) {
+      .section { padding: 72px 0; }
+      #about { padding-top: 112px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-avatar { width: 150px; height: 150px; margin: 0 auto; order: -1; }
+      .hero-bio { max-width: 100%; }
+      .hero-actions, .hero-social, .hero-stats, .hero-location { justify-content: center; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid   { grid-template-columns: 1fr 1fr; }
+    }
+</style>
+</head>
+<body>
+
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="#about" class="nav-logo">sourav<span>.ai</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="#about"        class="mobile-nav-link">About</a>
+      <a href="#skills"       class="mobile-nav-link">Skills</a>
+      <a href="#experience"   class="mobile-nav-link">Experience</a>
+      <a href="#education"    class="mobile-nav-link">Education</a>
+      <a href="#research"     class="mobile-nav-link">Research</a>
+      <a href="#publications" class="mobile-nav-link">Publications</a>
+      <a href="#contact"      class="mobile-nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO / ABOUT ===================== -->
+  <section id="about">
+    <div class="container">
+      <div class="hero-grid">
+
+        <!-- Left: text content -->
+        <div>
+          <p class="hero-eyebrow">&#128075; Hello, I'm</p>
+          <h1 class="hero-name">
+            Sourav <span>Bhattacharya</span>
+          </h1>
+          <p class="hero-title">AI Researcher &amp; Technology Leader</p>
+          <p class="hero-location">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Cambridge, UK
+          </p>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-value">12+</span>
+              <span class="hero-stat-label">Years Experience (Post PhD)</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">90+</span>
+              <span class="hero-stat-label">Publications</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">5,600+</span>
+              <span class="hero-stat-label">Citations</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value">h-27</span>
+              <span class="hero-stat-label">h-index</span>
+            </div>
+          </div>
+
+          <p class="hero-bio">AI researcher and technology leader with a track record of turning fundamental research into products used by millions. Currently GenAI Research Director at NatWest Group, building the Chief AI Research Office and leading work on Conversational AI for banking — spanning text, audio, and embodied intelligence. Previously Director of Research and Head of On-Device AI at Samsung AI Center, Cambridge, shipping generative AI, ASR, and audio intelligence features across the Samsung Galaxy smartphone lineup.
+</p>
+
+          <div class="hero-actions">
+            <a href="#experience" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+              View Experience
+            </a>
+            <a href="Sourav_Bhattacharya_CV.pdf" class="btn btn-outline" download>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download CV
+            </a>
+          </div>
+
+          <div class="hero-social">
+            <a href="https://www.linkedin.com/in/sourav-bhattacharya-3b163218/" target="_blank" rel="noopener" class="social-link" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+            <a href="https://scholar.google.com/citations?user=EU-ESvsAAAAJ&amp;hl=en" target="_blank" rel="noopener" class="social-link" title="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 24a7 7 0 110-14 7 7 0 010 14zm0-24L0 9.5l4.838 3.94A8 8 0 0112 9a8 8 0 017.162 4.44L24 9.5z"/></svg></a>
+            <a href="mailto:bsourav@gmail.com" class="social-link" title="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Right: avatar photo -->
+        <div class="hero-avatar">
+          <img
+            src="photo.jpg"
+            alt="Sourav Bhattacharya"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+          />
+          <!-- Shown only when photo.jpg is missing -->
+          <span class="hero-avatar-placeholder" style="display:none">&#129489;&#8205;&#128300;</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section id="skills" class="section section--alt">
+    <div class="container">
+      <p class="section-label reveal">Expertise</p>
+      <h2 class="section-title reveal">Skills &amp; Technologies</h2>
+      <p class="section-desc reveal">Research domains, frameworks, and tools I work with.</p>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <p class="skill-card-category">Research</p>
+          <h3>AI / ML</h3>
+          <div class="skill-tags"><span class="skill-tag">LLMs</span><span class="skill-tag">Fine-tuning</span><span class="skill-tag">RL Optimisation</span><span class="skill-tag">On-Device AI</span><span class="skill-tag">Agentic AI</span></div>
+        </div>
+        <div class="skill-card reveal">
+          <p class="skill-card-category">Domain</p>
+          <h3>Audio &amp; Speech</h3>
+          <div class="skill-tags"><span class="skill-tag">ASR</span><span class="skill-tag">TTS</span><span class="skill-tag">Speech Enhancement</span><span class="skill-tag">Audio Intelligence</span></div>
+        </div>
+        <div class="skill-card reveal">
+          <p class="skill-card-category">Domain</p>
+          <h3>Embedded ML</h3>
+          <div class="skill-tags"><span class="skill-tag">Model Compression</span><span class="skill-tag">Pruning</span><span class="skill-tag">Quantisation</span><span class="skill-tag">Low-latency Inference</span></div>
+        </div>
+        <div class="skill-card reveal">
+          <p class="skill-card-category">Programming</p>
+          <h3>Languages</h3>
+          <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">PyTorch</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">C/C++</span><span class="skill-tag">Matlab</span></div>
+        </div>
+        <div class="skill-card reveal">
+          <p class="skill-card-category">Systems</p>
+          <h3>Infrastructure</h3>
+          <div class="skill-tags"><span class="skill-tag">Distributed Systems</span><span class="skill-tag">IoT Platforms</span><span class="skill-tag">Mobile Systems</span><span class="skill-tag">Wearables</span></div>
+        </div>
+        <div class="skill-card reveal">
+          <p class="skill-card-category">Leadership</p>
+          <h3>Management</h3>
+          <div class="skill-tags"><span class="skill-tag">Research Strategy</span><span class="skill-tag">Team Building</span><span class="skill-tag">Cross-cultural Teams</span><span class="skill-tag">Industry Partnerships</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPERIENCE ===================== -->
+  <section id="experience" class="section">
+    <div class="container">
+      <p class="section-label reveal">Career</p>
+      <h2 class="section-title reveal">Work Experience</h2>
+      <p class="section-desc reveal">
+        Over 12 years leading AI research and deploying products to millions of users.
+      </p>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">
+            <span class="timeline-period">Oct 2025 – Present</span><span class="timeline-badge">Current</span>
+          </div>
+          <div class="timeline-company-header">
+            <img class="timeline-company-logo" src="logos/natwest.jpeg" alt="NatWest Group logo" loading="lazy" onerror="this.style.display='none'">
+            <div>
+              <p class="timeline-company-name">NatWest Group</p>
+              <p class="timeline-company-location">Edinburgh / London / Cambridge, UK</p>
+            </div>
+          </div>
+          <div class="timeline-positions">
+            <div class="timeline-position">
+              <div class="timeline-position-header">
+                <span class="timeline-role">GenAI Research Director</span>
+                <span class="timeline-position-period">Oct 2025 – Present</span>
+              </div>
+              <ul class="timeline-bullets"><li>Founded and now lead the Chief AI Research Office at NatWest Group, setting the research agenda for Conversational AI in banking — covering text, audio, and embodied intelligence.
+</li><li>Manage a team of 12 researchers working on LLMs, fine-tuning via supervised and reinforcement learning, RL optimisation, and low-latency inference.
+</li><li>Drive the long-term GenAI strategy end-to-end: from research roadmap through to production deployment, working across product, engineering, and risk.
+</li><li>Build university and industry research partnerships to advance responsible, enterprise-grade conversational AI.
+</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">
+            <span class="timeline-period">Oct 2018 – Sep 2025</span>
+          </div>
+          <div class="timeline-company-header">
+            <img class="timeline-company-logo" src="logos/samsung.png" alt="Samsung AI Center logo" loading="lazy" onerror="this.style.display='none'">
+            <div>
+              <p class="timeline-company-name">Samsung AI Center</p>
+              <p class="timeline-company-location">Cambridge, UK</p>
+            </div>
+          </div>
+          <div class="timeline-positions">
+            <div class="timeline-position">
+              <div class="timeline-position-header">
+                <span class="timeline-role">Director of Research &amp; Head of On-Device AI</span>
+                <span class="timeline-position-period">Mar 2025 – Sep 2025</span>
+              </div>
+              <ul class="timeline-bullets"><li>Led a team of 18 researchers and interns across generative AI (large vision models), distributed systems, and audio intelligence.</li><li>Partnered with Samsung business units to translate research into features shipped to millions of users worldwide.</li><li>Represented the research organisation in senior strategy forums, aligning the AI research roadmap with hardware and product timelines.</li></ul>
+            </div>
+            <div class="timeline-position">
+              <div class="timeline-position-header">
+                <span class="timeline-role">Head of On-Device AI</span>
+                <span class="timeline-position-period">Mar 2023 – Feb 2025</span>
+              </div>
+              <ul class="timeline-bullets"><li>Commercialised a single-step, on-device super-resolution model (4×) on Galaxy S25 AI-phone series as part of the Gallery.</li><li>Commercialised a diffusion-based on-device Ambient Wallpaper in Galaxy S24, Flip-6, and Fold-6 devices.</li><li>Commercialised an error-correcting deep neural network for the under-display camera in Fold-5 smartphones.</li></ul>
+            </div>
+            <div class="timeline-position">
+              <div class="timeline-position-header">
+                <span class="timeline-role">Principal Research Scientist</span>
+                <span class="timeline-position-period">Mar 2021 – Feb 2023</span>
+              </div>
+              <ul class="timeline-bullets"><li>Led a team of 5 researchers in embedded machine learning.</li><li>Shipped personalised sound enhancement on Galaxy S23 — an on-device ASR system now running on over 10 million Samsung smartphones.
+</li></ul>
+            </div>
+            <div class="timeline-position">
+              <div class="timeline-position-header">
+                <span class="timeline-role">Senior Research Scientist</span>
+                <span class="timeline-position-period">Oct 2018 – Feb 2021</span>
+              </div>
+              <ul class="timeline-bullets"><li>Developed multi-task training methods for behaviour monitoring and ASR, including work on Samsung Bixby.</li><li>Invented DeepX — enabling cloud-scale DNN training on resource-constrained IoT devices via variable precision, sparse representations, and pruning.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">
+            <span class="timeline-period">Sep 2016 – Sep 2018</span>
+          </div>
+          <div class="timeline-company-header">
+            <img class="timeline-company-logo" src="logos/nokia.jpg" alt="Nokia Bell Labs logo" loading="lazy" onerror="this.style.display='none'">
+            <div>
+              <p class="timeline-company-name">Nokia Bell Labs</p>
+              <p class="timeline-company-location">Cambridge, UK</p>
+            </div>
+          </div>
+          <div class="timeline-positions">
+            <div class="timeline-position">
+              <div class="timeline-position-header">
+                <span class="timeline-role">Research Scientist</span>
+                <span class="timeline-position-period">Sep 2016 – Sep 2018</span>
+              </div>
+              <ul class="timeline-bullets"><li>Developed neural TTS vocoder models and built demonstration systems showcasing their capabilities.</li><li>Post-doctoral research in ubiquitous and pervasive computing, focusing on mobile sensing and context awareness.</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-meta">
+            <span class="timeline-period">Sep 2014 – Aug 2016</span>
+          </div>
+          <div class="timeline-company-header">
+            <img class="timeline-company-logo" src="logos/aalto.png" alt="Aalto University logo" loading="lazy" onerror="this.style.display='none'">
+            <div>
+              <p class="timeline-company-name">Aalto University</p>
+              <p class="timeline-company-location">Espoo, Finland</p>
+            </div>
+          </div>
+          <div class="timeline-positions">
+            <div class="timeline-position">
+              <div class="timeline-position-header">
+                <span class="timeline-role">Post-Doctoral Researcher</span>
+                <span class="timeline-position-period">Sep 2014 – Aug 2016</span>
+              </div>
+              <ul class="timeline-bullets"><li>Research on adversarial machine learning and robust AI systems for ubiquitous computing environments.</li><li>Affiliated with the Helsinki Institute for Information Technology (HIIT).</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EDUCATION ===================== -->
+  <section id="education" class="section section--alt">
+    <div class="container">
+      <p class="section-label reveal">Academic Background</p>
+      <h2 class="section-title reveal">Education</h2>
+      <div class="edu-list">
+        <div class="edu-item reveal">
+          <div class="edu-year">2014</div>
+          <div class="edu-body">
+            <p class="edu-degree">PhD in Computer Science</p>
+            <p class="edu-institution">University of Helsinki<span class="edu-location"> · Helsinki, Finland</span></p>
+            <p class="edu-detail">Thesis: "Continuous Context Inference on Mobile Platforms"</p>
+          </div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="edu-year">2009</div>
+          <div class="edu-body">
+            <p class="edu-degree">MSc in Computer Science</p>
+            <p class="edu-institution">University of Helsinki<span class="edu-location"> · Helsinki, Finland</span></p>
+            <p class="edu-detail">Thesis: "Place Identification : A Comparative Study"</p>
+          </div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="edu-year">2005</div>
+          <div class="edu-body">
+            <p class="edu-degree">B. Tech. in Compuer Science and Engineering</p>
+            <p class="edu-institution">Institue of Engineering and Management (IEM), WBUT<span class="edu-location"> · Kolkata, India</span></p>
+            <p class="edu-detail">Top 5% of the graduating class</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESEARCH HIGHLIGHTS ===================== -->
+  <section id="research" class="section">
+    <div class="container">
+      <p class="section-label reveal">Deployed AI</p>
+      <h2 class="section-title reveal">Research Highlights</h2>
+      <p class="section-desc reveal">
+        Selected AI systems taken from research to production at scale.
+      </p>
+      <div class="projects-grid">
+        <div class="project-card reveal">
+          <div class="project-icon">📱</div>
+          <h3 class="project-title">On-Device Super-Resolution (Galaxy S25)</h3>
+          <p class="project-desc">Single-step 4× super-resolution model running entirely on-device as part of the Samsung Gallery. Deployed on the Galaxy S25 AI-phone series.
+</p>
+          <div class="project-tech"><span class="tech-tag">Generative AI</span><span class="tech-tag">On-Device ML</span><span class="tech-tag">Computer Vision</span></div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-icon">🖼️</div>
+          <h3 class="project-title">Ambient Wallpaper (Galaxy S24 / Fold-6)</h3>
+          <p class="project-desc">Diffusion-based on-device personalised wallpaper generation that adapts images to weather and time of day. Shipped in Galaxy S24, Flip-6, and Fold-6.
+</p>
+          <div class="project-tech"><span class="tech-tag">Diffusion Models</span><span class="tech-tag">On-Device AI</span><span class="tech-tag">Personalisation</span></div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-icon">🎙️</div>
+          <h3 class="project-title">Personalised Sound Enhancement (Galaxy S23)</h3>
+          <p class="project-desc">Speech recognition system that isolates and clarifies human voices in noisy environments. Deployed on over 10 million Samsung smartphones.
+</p>
+          <div class="project-tech"><span class="tech-tag">ASR</span><span class="tech-tag">Speech Enhancement</span><span class="tech-tag">Edge AI</span></div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-icon">🏦</div>
+          <h3 class="project-title">Conversational AI for Banking (NatWest)</h3>
+          <p class="project-desc">Building the Chief AI Research Office at NatWest Group — LLM-based conversational AI covering text, audio, and embodied intelligence for enterprise banking services.
+</p>
+          <div class="project-tech"><span class="tech-tag">LLMs</span><span class="tech-tag">RLHF</span><span class="tech-tag">Conversational AI</span><span class="tech-tag">FinTech</span></div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-icon">⚡</div>
+          <h3 class="project-title">DeepX — Efficient DNN on IoT</h3>
+          <p class="project-desc">Pioneered an approach for cloud-scale DNN training on limited IoT platforms supporting variable precision, sparse representations, and pruning.
+</p>
+          <div class="project-tech"><span class="tech-tag">Model Compression</span><span class="tech-tag">IoT</span><span class="tech-tag">Sparse Networks</span></div>
+        </div>
+        <div class="project-card reveal">
+          <div class="project-icon">📷</div>
+          <h3 class="project-title">Under-Display Camera DNN (Fold-5)</h3>
+          <p class="project-desc">Error-correcting and efficient deep neural network for the under-display camera, improving image quality on Samsung Galaxy Fold-5 smartphones.
+</p>
+          <div class="project-tech"><span class="tech-tag">Computer Vision</span><span class="tech-tag">On-Device AI</span><span class="tech-tag">Image Restoration</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PUBLICATIONS ===================== -->
+  <section id="publications" class="section section--alt">
+    <div class="container">
+      <p class="section-label reveal">Academia</p>
+      <h2 class="section-title reveal">Publications</h2>
+      <p class="section-desc reveal">
+        59 papers at premier ML, systems, and HCI venues. h-index: 27 &middot; Citations: 5,600+
+      </p>
+
+      <!-- Search + filter controls (wired up by JS below) -->
+      <div class="pub-controls reveal">
+        <input
+          class="pub-search" type="search" id="pubSearch"
+          placeholder="Search by title, venue, or co-author&hellip;"
+        />
+        <button class="pub-filter-btn active" data-filter="all">All</button>
+        <button class="pub-filter-btn" data-filter="speech">Speech / Audio</button>
+        <button class="pub-filter-btn" data-filter="vision">Vision / Diffusion</button>
+        <button class="pub-filter-btn" data-filter="mobile">Mobile / IoT</button>
+        <button class="pub-filter-btn" data-filter="llm">LLM / NLP</button>
+        <span class="pub-count" id="pubCount">59 papers</span>
+      </div>
+
+      <!-- Shown when no papers match the current filter/search -->
+      <p class="pub-empty" id="pubEmpty">No papers match your search.</p>
+
+      
+      <div class="pub-year-group" data-year="2026">
+        <p class="pub-year-heading">2026</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="vision mobile">
+          <p class="pub-title">HierarchicalPrune: Position-aware Compression for Large-Scale Diffusion Models</p>
+          <p class="pub-authors">Y.D. Kwon, R. Li, S. Li, D. Li, <strong>S. Bhattacharya</strong>, S.I. Venieris</p>
+          <div class="pub-meta">
+            <span class="pub-venue">AAAI 2026</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2025">
+        <p class="pub-year-heading">2025</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="vision">
+          <p class="pub-title">Upcycling Text-to-Image Diffusion Models for Multi-Task Capabilities</p>
+          <p class="pub-authors">R. Chavhan, A. Mehrotra, M. Chadwick, A.G. Ramos, L. Morreale, M. Noroozi, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">ICML 2025</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="vision">
+          <p class="pub-title">EDiT: Efficient Diffusion Transformers with Linear Compressed Attention</p>
+          <p class="pub-authors">P. Becker, A. Mehrotra, R. Chavhan, M. Chadwick, L. Morreale, M. Noroozi, A.G. Ramos, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">ICCV 2025</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech">
+          <p class="pub-title">Linear Time Complexity Conformers with SummaryMixing for Streaming Speech Recognition</p>
+          <p class="pub-authors">T. Parcollet, R. van Dalen, S. Zhang, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">ICASSP 2025</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech llm">
+          <p class="pub-title">Evaluation of LLMs in Speech is Often Flawed: Test Set Contamination in LLMs for Speech Recognition</p>
+          <p class="pub-authors">Y. Tseng, T. Parcollet, R. van Dalen, S. Zhang, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">arXiv 2025</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech">
+          <p class="pub-title">Robust Unsupervised Adaptation of a Speech Recogniser Using Entropy Minimisation and Speaker Codes</p>
+          <p class="pub-authors">R.C. van Dalen, S. Zhang, T. Parcollet, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">arXiv 2025</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="vision">
+          <p class="pub-title">Efficient High-Resolution Image Editing with Hallucination-Aware Loss and Adaptive Tiling</p>
+          <p class="pub-authors">Y.D. Kwon, A. Mehrotra, M. Chadwick, A.G. Ramos, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">arXiv 2025</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile vision">
+          <p class="pub-title">FraQAT: Quantization Aware Training with Fractional Bits</p>
+          <p class="pub-authors">L. Morreale, A.G.C.P. Ramos, M. Chadwick, M. Noroozi, R. Chavhan, A. Mehrotra, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">arXiv 2025</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech">
+          <p class="pub-title">Benchmarking Rotary Position Embeddings for Automatic Speech Recognition</p>
+          <p class="pub-authors">S. Zhang, T. Parcollet, R. van Dalen, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">arXiv 2025</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2024">
+        <p class="pub-year-heading">2024</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="llm mobile">
+          <p class="pub-title">MobileQuant: Mobile-Friendly Quantization for On-Device Language Models</p>
+          <p class="pub-authors">F. Tan, R. Lee, L. Dudziak, S.X. Hu, <strong>S. Bhattacharya</strong>, T. Hospedales, G. Tzimiropoulos, B. Martinez</p>
+          <div class="pub-meta">
+            <span class="pub-venue">EMNLP 2024</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech">
+          <p class="pub-title">SummaryMixing: A Linear-Complexity Alternative to Self-Attention for Speech Recognition and Understanding</p>
+          <p class="pub-authors">T. Parcollet, R. van Dalen, S. Zhang, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">Interspeech 2024</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech">
+          <p class="pub-title">Linear-Complexity Self-Supervised Learning for Speech Processing</p>
+          <p class="pub-authors">S. Zhang, T. Parcollet, R. van Dalen, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">arXiv 2024</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2023">
+        <p class="pub-year-heading">2023</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="speech">
+          <p class="pub-title">On the (In)efficiency of Acoustic Feature Extractors for Self-Supervised Speech Representation Learning</p>
+          <p class="pub-authors">T. Parcollet, S. Zhang, R. van Dalen, A.G.C.P. Ramos, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">Interspeech 2023</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech">
+          <p class="pub-title">Real-Time Personalised Speech Enhancement Transformers with Dynamic Cross-attended Speaker Representations</p>
+          <p class="pub-authors">S. Zhang, M. Chadwick, A.G.C.P. Ramos, T. Parcollet, R. van Dalen, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">Interspeech 2023</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech">
+          <p class="pub-title">Resource Efficient Self-Supervised Learning for Speech Recognition</p>
+          <p class="pub-authors">A. Mehrotra, A.G.C.P. Ramos, N.D. Lane, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">arXiv 2023</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="vision">
+          <p class="pub-title">Fast Inference Through the Reuse of Attention Maps in Diffusion Models</p>
+          <p class="pub-authors">R. Hunter, L. Dudziak, M.S. Abdelfattah, A. Mehrotra, <strong>S. Bhattacharya</strong>, H. Wen</p>
+          <div class="pub-meta">
+            <span class="pub-venue">arXiv 2023</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2022">
+        <p class="pub-year-heading">2022</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="speech llm">
+          <p class="pub-title">Conditioning Sequence-to-Sequence Networks with Learned Activations</p>
+          <p class="pub-authors">A.G.C.P. Ramos, A. Mehrotra, N.D. Lane, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">ICLR 2022</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech">
+          <p class="pub-title">Cross-Attention is All You Need: Real-Time Streaming Transformers for Personalised Speech Enhancement</p>
+          <p class="pub-authors">S. Zhang, M. Chadwick, A.G.C.P. Ramos, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">arXiv 2022</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2021">
+        <p class="pub-year-heading">2021</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="speech">
+          <p class="pub-title">NAS-Bench-ASR: Reproducible Neural Architecture Search for Speech Recognition</p>
+          <p class="pub-authors">A. Mehrotra, A.G.C.P. Ramos, <strong>S. Bhattacharya</strong>, L. Dudziak, R. Vipperla, T. Chau, M.S. Abdelfattah, S. Ishtiaq, N.D. Lane</p>
+          <div class="pub-meta">
+            <span class="pub-venue">ICLR 2021</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Defensive Tensorization: Randomized Tensor Parametrization for Robust Neural Networks</p>
+          <p class="pub-authors">A. Bulat, J. Kossaifi, <strong>S. Bhattacharya</strong>, Y. Panagakis, T. Hospedales, G. Tzimiropoulos, N.D. Lane, M. Pantic</p>
+          <div class="pub-meta">
+            <span class="pub-venue">BMVC 2021</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2020">
+        <p class="pub-year-heading">2020</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="speech mobile">
+          <p class="pub-title">Countering Acoustic Adversarial Attacks in Microphone-Equipped Smart Home Devices</p>
+          <p class="pub-authors"><strong>S. Bhattacharya</strong>, D. Manousakas, A. Ramos, S. Venieris, N. Lane, C. Mascolo</p>
+          <div class="pub-meta">
+            <span class="pub-venue">IMWUT 2020</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech mobile">
+          <p class="pub-title">Augmenting Conversational Agents with Ambient Acoustic Contexts</p>
+          <p class="pub-authors">C. Park, C. Min, <strong>S. Bhattacharya</strong>, F. Kawsar</p>
+          <div class="pub-meta">
+            <span class="pub-venue">MobileHCI 2020</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Dynamic Distributed Edge Resource Provisioning via Online Learning across Timescales</p>
+          <p class="pub-authors">W. You, L. Jiao, <strong>S. Bhattacharya</strong>, Y. Zhang</p>
+          <div class="pub-meta">
+            <span class="pub-venue">IEEE SECON 2020</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech">
+          <p class="pub-title">Iterative Compression of End-to-End ASR Model using AutoML</p>
+          <p class="pub-authors">A. Mehrotra, J. Yeo, Y. Lee, R. Vipperla, M.S. Abdelfattah, <strong>S. Bhattacharya</strong> et al.</p>
+          <div class="pub-meta">
+            <span class="pub-venue">arXiv 2020</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech">
+          <p class="pub-title">Bunched LPCNet: Vocoder for Low-Cost Neural Text-to-Speech Systems</p>
+          <p class="pub-authors">R. Vipperla, S. Park, K. Choo, S. Ishtiaq, K. Min, <strong>S. Bhattacharya</strong> et al.</p>
+          <div class="pub-meta">
+            <span class="pub-venue">arXiv 2020</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech mobile">
+          <p class="pub-title">Learning to Listen On-Device: Present and Future Perspectives of On-Device ASR</p>
+          <p class="pub-authors">R. Vipperla, S. Ishtiaq, R. Li, <strong>S. Bhattacharya</strong>, I. Leontiadis, N.D. Lane</p>
+          <div class="pub-meta">
+            <span class="pub-venue">GetMobile 2020</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2019">
+        <p class="pub-year-heading">2019</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="vision mobile">
+          <p class="pub-title">MobiSR: Efficient On-Device Super-Resolution through Heterogeneous Mobile Processors</p>
+          <p class="pub-authors">R. Lee, S.I. Venieris, L. Dudziak, <strong>S. Bhattacharya</strong>, N.D. Lane</p>
+          <div class="pub-meta">
+            <span class="pub-venue">MobiCom 2019</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech mobile">
+          <p class="pub-title">AudiDoS: Real-Time Denial-of-Service Adversarial Attacks on Deep Audio Models</p>
+          <p class="pub-authors">T. Gong, A.G.C.P. Ramos, <strong>S. Bhattacharya</strong>, A. Mathur, F. Kawsar</p>
+          <div class="pub-meta">
+            <span class="pub-venue">ICMLA 2019</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2018">
+        <p class="pub-year-heading">2018</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Multimodal Deep Learning for Activity and Context Recognition</p>
+          <p class="pub-authors">V. Radu, C. Tong, <strong>S. Bhattacharya</strong>, N.D. Lane, C. Mascolo, M.K. Marina, F. Kawsar</p>
+          <div class="pub-meta">
+            <span class="pub-venue">IMWUT 2018</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Deterministic Binary Filters for Convolutional Neural Networks</p>
+          <p class="pub-authors">V.W.-S. Tseng, <strong>S. Bhattacharya</strong>, J. Fernández-Marqués, M. Alizadeh, C. Tong, N.D. Lane</p>
+          <div class="pub-meta">
+            <span class="pub-venue">IJCAI 2018</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Using Deep Data Augmentation Training to Address Software and Hardware Heterogeneities in Wearable and Smartphone Sensing</p>
+          <p class="pub-authors">A. Mathur, T. Zhang, <strong>S. Bhattacharya</strong>, P. Veličković et al.</p>
+          <div class="pub-meta">
+            <span class="pub-venue">IPSN 2018</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Cross-modal Recurrent Models for Weight Objective Prediction from Multimodal Time-series Data</p>
+          <p class="pub-authors">P. Veličković, L. Karazija, N.D. Lane, <strong>S. Bhattacharya</strong> et al.</p>
+          <div class="pub-meta">
+            <span class="pub-venue">PervasiveHealth 2018</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech mobile">
+          <p class="pub-title">On-the-Fly Deterministic Binary Filters for Memory Efficient Keyword Spotting on Embedded Devices</p>
+          <p class="pub-authors">J. Fernández-Marqués, V.T.-S. Tseng, <strong>S. Bhattacharya</strong>, N.D. Lane</p>
+          <div class="pub-meta">
+            <span class="pub-venue">EMDL @ MobiSys 2018</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Monitoring Daily Activities of Multiple Sclerosis Patients with Connected Health Devices</p>
+          <p class="pub-authors"><strong>S. Bhattacharya</strong>, A.G.C.P. Ramos, F. Kawsar, N.D. Lane et al.</p>
+          <div class="pub-meta">
+            <span class="pub-venue">UbiComp 2018</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2017">
+        <p class="pub-year-heading">2017</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="vision mobile">
+          <p class="pub-title">DeepEye: Resource Efficient Local Execution of Multiple Deep Vision Models using Wearable Commodity Hardware</p>
+          <p class="pub-authors">A. Mathur, N.D. Lane, <strong>S. Bhattacharya</strong>, A. Boran, C. Forlivesi, F. Kawsar</p>
+          <div class="pub-meta">
+            <span class="pub-venue">MobiSys 2017</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Squeezing Deep Learning into Mobile and Embedded Devices</p>
+          <p class="pub-authors">N.D. Lane, <strong>S. Bhattacharya</strong>, A. Mathur, P. Georgiev, C. Forlivesi, F. Kawsar</p>
+          <div class="pub-meta">
+            <span class="pub-venue">IEEE Pervasive Computing 2017</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="speech mobile">
+          <p class="pub-title">Low-resource Multi-task Audio Sensing via Shared Deep Neural Network Representations</p>
+          <p class="pub-authors">P. Georgiev, <strong>S. Bhattacharya</strong>, N.D. Lane, C. Mascolo</p>
+          <div class="pub-meta">
+            <span class="pub-venue">IMWUT 2017</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Scaling Health Analytics to Millions Without Compromising Privacy using Deep Distributed Behavior Models</p>
+          <p class="pub-authors">P. Veličković, N.D. Lane, <strong>S. Bhattacharya</strong> et al.</p>
+          <div class="pub-meta">
+            <span class="pub-venue">PervasiveHealth 2017</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2016">
+        <p class="pub-year-heading">2016</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Sparsification and Separation of Deep Learning Layers for Constrained Resource Inference on Wearables</p>
+          <p class="pub-authors"><strong>S. Bhattacharya</strong>, N.D. Lane</p>
+          <div class="pub-meta">
+            <span class="pub-venue">SenSys 2016</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">DeepX: A Software Accelerator for Low-Power Deep Learning Inference on Mobile Devices</p>
+          <p class="pub-authors">N.D. Lane, <strong>S. Bhattacharya</strong>, P. Georgiev, C. Forlivesi, L. Jiao, L. Qendro, F. Kawsar</p>
+          <div class="pub-meta">
+            <span class="pub-venue">IPSN 2016</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">From Smart to Deep: Robust Activity Recognition on Smartwatches using Deep Learning</p>
+          <p class="pub-authors"><strong>S. Bhattacharya</strong>, N.D. Lane</p>
+          <div class="pub-meta">
+            <span class="pub-venue">PerCom 2016</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Towards Multimodal Deep Learning for Activity Recognition on Mobile Devices</p>
+          <p class="pub-authors">V. Radu, N.D. Lane, <strong>S. Bhattacharya</strong>, C. Mascolo, M.K. Marina, F. Kawsar</p>
+          <div class="pub-meta">
+            <span class="pub-venue">UbiComp 2016</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">DXTK: Enabling Resource-Efficient Deep Learning on Mobile and Embedded Devices</p>
+          <p class="pub-authors">N.D. Lane, <strong>S. Bhattacharya</strong>, A. Mathur, C. Forlivesi, F. Kawsar</p>
+          <div class="pub-meta">
+            <span class="pub-venue">MobiCASE 2016</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Activity Recognition on Smart Devices: Dealing with Diversity in the Wild</p>
+          <p class="pub-authors">H. Blunck, <strong>S. Bhattacharya</strong>, A. Stisen et al.</p>
+          <div class="pub-meta">
+            <span class="pub-venue">GetMobile 2016</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2015">
+        <p class="pub-year-heading">2015</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Smart Devices are Different: Assessing and Mitigating Mobile Sensing Heterogeneities for Activity Recognition</p>
+          <p class="pub-authors">A. Stisen, H. Blunck, <strong>S. Bhattacharya</strong> et al.</p>
+          <div class="pub-meta">
+            <span class="pub-venue">SenSys 2015</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">An Early Resource Characterization of Deep Learning on Wearables, Smartphones and IoT Devices</p>
+          <p class="pub-authors">N.D. Lane, <strong>S. Bhattacharya</strong>, P. Georgiev, C. Forlivesi, F. Kawsar</p>
+          <div class="pub-meta">
+            <span class="pub-venue">IoT-App @ SenSys 2015</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">LookAhead: Augmenting Crowdsourced Website Reputation Systems with Predictive Modeling</p>
+          <p class="pub-authors"><strong>S. Bhattacharya</strong>, O. Huhta, N. Asokan</p>
+          <div class="pub-meta">
+            <span class="pub-venue">TRUST 2015</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Checksum Gestures: Continuous Gestures as an Out-of-Band Channel for Secure Pairing</p>
+          <p class="pub-authors">I. Ahmed, Y. Ye, <strong>S. Bhattacharya</strong>, N. Asokan, G. Jacucci, P. Nurmi, S. Tarkoma</p>
+          <div class="pub-meta">
+            <span class="pub-venue">UbiComp 2015</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2014">
+        <p class="pub-year-heading">2014</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Using Unlabeled Data in a Sparse-Coding Framework for Human Activity Recognition</p>
+          <p class="pub-authors"><strong>S. Bhattacharya</strong>, P. Nurmi, N. Hammerla, T. Plötz</p>
+          <div class="pub-meta">
+            <span class="pub-venue">Pervasive and Mobile Computing 2014</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Robust and Energy-Efficient Trajectory Tracking for Mobile Devices</p>
+          <p class="pub-authors"><strong>S. Bhattacharya</strong>, H. Blunck, M.B. Kjærgaard, P. Nurmi</p>
+          <div class="pub-meta">
+            <span class="pub-venue">IEEE Trans. Mobile Computing 2014</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">The Company You Keep: Mobile Malware Infection Rates and Inexpensive Risk Indicators</p>
+          <p class="pub-authors">H.T.T. Truong, E. Lagerspetz, P. Nurmi, A.J. Oliner, S. Tarkoma, N. Asokan, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">WWW 2014</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2013">
+        <p class="pub-year-heading">2013</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Gaussian Process-Based Predictive Modeling for Bus Ridership</p>
+          <p class="pub-authors"><strong>S. Bhattacharya</strong>, S. Phithakkitnukoon, P. Nurmi, A. Klami, M. Veloso, C. Bento</p>
+          <div class="pub-meta">
+            <span class="pub-venue">UbiComp Adjunct 2013</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Automatic Correction of Annotation Boundaries in Activity Datasets by Class Separation Maximization</p>
+          <p class="pub-authors">R. Kirkham, A. Khan, <strong>S. Bhattacharya</strong>, N. Hammerla et al.</p>
+          <div class="pub-meta">
+            <span class="pub-venue">UbiComp Adjunct 2013</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2011">
+        <p class="pub-year-heading">2011</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Energy-Efficient Trajectory Tracking for Mobile Devices</p>
+          <p class="pub-authors">M.B. Kjærgaard, <strong>S. Bhattacharya</strong>, H. Blunck, P. Nurmi</p>
+          <div class="pub-meta">
+            <span class="pub-venue">MobiSys 2011</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Influence of Landmark-Based Navigation Instructions on User Attention in Indoor Smart Spaces</p>
+          <p class="pub-authors">P. Nurmi, A. Salovaara, <strong>S. Bhattacharya</strong>, T. Pulkkinen, G. Kahl</p>
+          <div class="pub-meta">
+            <span class="pub-venue">IUI 2011</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2010">
+        <p class="pub-year-heading">2010</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">A Grid-Based Algorithm for On-Device GSM Positioning</p>
+          <p class="pub-authors">P. Nurmi, <strong>S. Bhattacharya</strong>, J. Kukkonen</p>
+          <div class="pub-meta">
+            <span class="pub-venue">UbiComp 2010</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2008">
+        <p class="pub-year-heading">2008</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="mobile">
+          <p class="pub-title">Identifying Meaningful Places: The Non-Parametric Way</p>
+          <p class="pub-authors">P. Nurmi, <strong>S. Bhattacharya</strong></p>
+          <div class="pub-meta">
+            <span class="pub-venue">Pervasive 2008</span>
+          </div>
+        </div>
+        <div class="pub-item" data-tags="">
+          <p class="pub-title">Markov Property of Continuous Dislocation Band Propagation</p>
+          <p class="pub-authors">A. Chatterjee, A. Sarkar, <strong>S. Bhattacharya</strong>, P. Mukherjee, N. Gayathri, P. Barat</p>
+          <div class="pub-meta">
+            <span class="pub-venue">Physics Letters A 2008</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="pub-year-group" data-year="2006">
+        <p class="pub-year-heading">2006</p>
+        <div class="pub-list">
+        <div class="pub-item" data-tags="vision mobile">
+          <p class="pub-title">A Survey on Different Video Watermarking Techniques and Comparative Analysis with H.264/AVC</p>
+          <p class="pub-authors"><strong>S. Bhattacharya</strong>, T. Chattopadhyay, A. Pal</p>
+          <div class="pub-meta">
+            <span class="pub-venue">IEEE ISCE 2006</span>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <a href="https://scholar.google.com/citations?user=EU-ESvsAAAAJ&amp;hl=en" target="_blank" rel="noopener" class="scholar-link reveal">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View full profile on Google Scholar
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="section">
+    <div class="container">
+      <p class="section-label reveal">Get in Touch</p>
+      <h2 class="section-title reveal">Contact Me</h2>
+      <p class="section-desc reveal">
+        Interested in collaboration, research partnerships, or just want to connect?
+      </p>
+      <div class="contact-info reveal">
+        <h3>Get in touch</h3>
+        <p>Always happy to discuss research collaborations, speaking engagements, or ideas at the frontier of AI.
+</p>
+        
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <a href="mailto:bsourav@gmail.com" target="_blank" rel="noopener">bsourav@gmail.com</a>
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Cambridge, UK
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <a href="https://www.linkedin.com/in/sourav-bhattacharya-3b163218/" target="_blank" rel="noopener">LinkedIn Profile</a>
+          </div>
+          <div class="contact-detail">
+            <svg viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            <a href="https://scholar.google.com/citations?user=EU-ESvsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar Profile</a>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-copy">
+        &copy; <span id="year"></span> Sourav Bhattacharya &middot; Cambridge, UK
+        &middot; Built with &hearts; and hosted on GitHub Pages.
+      </p>
+      <div class="footer-links">
+        <a href="#about">Top</a>
+        <a href="https://www.linkedin.com/in/sourav-bhattacharya-3b163218/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=EU-ESvsAAAAJ&amp;hl=en"  target="_blank" rel="noopener">Scholar</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // ---- Utility: current year in footer --------------------------------
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---- Nav: frosted shadow on scroll ----------------------------------
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // ---- Nav: mobile hamburger toggle -----------------------------------
+    const hamburger = document.getElementById('hamburger');
+    const navMobile = document.getElementById('navMobile');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navMobile.classList.toggle('open');
+    });
+    // Close mobile menu when a link is tapped
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navMobile.classList.remove('open');
+      });
+    });
+
+    // ---- Nav: highlight active section link while scrolling -------------
+    const sections = document.querySelectorAll('section[id]');
+    const navItems = document.querySelectorAll('.nav-links a');
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navItems.forEach(a => {
+            a.style.color = (a.getAttribute('href') === '#' + entry.target.id)
+              ? 'var(--color-text)'
+              : '';
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(s => sectionObserver.observe(s));
+
+    // ---- Scroll-reveal: fade-in elements with .reveal class -------------
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target); // animate once only
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 60 + 'ms'; // stagger cards
+      revealObserver.observe(el);
+    });
+
+    // ---- Publications: live search + topic filter -----------------------
+    (function () {
+      const pubItems  = Array.from(document.querySelectorAll('.pub-item'));
+      const pubGroups = Array.from(document.querySelectorAll('.pub-year-group'));
+      const countEl   = document.getElementById('pubCount');
+      const emptyEl   = document.getElementById('pubEmpty');
+      const searchEl  = document.getElementById('pubSearch');
+      let activeFilter = 'all';
+
+      function filterPubs() {
+        const query = searchEl ? searchEl.value.toLowerCase().trim() : '';
+        let visible = 0;
+
+        pubItems.forEach(item => {
+          const tags    = (item.dataset.tags || '').split(' ');
+          const text    = item.textContent.toLowerCase();
+          const matches =
+            (activeFilter === 'all' || tags.includes(activeFilter)) &&
+            (!query || text.includes(query));
+
+          item.style.display = matches ? '' : 'none';
+          if (matches) visible++;
+        });
+
+        // Hide year headings that have no visible papers
+        pubGroups.forEach(grp => {
+          const anyVisible = Array.from(grp.querySelectorAll('.pub-item'))
+            .some(el => el.style.display !== 'none');
+          grp.style.display = anyVisible ? '' : 'none';
+        });
+
+        if (countEl) countEl.textContent = visible + ' paper' + (visible !== 1 ? 's' : '');
+        if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      // Wire up filter buttons
+      document.querySelectorAll('.pub-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pub-filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          filterPubs();
+        });
+      });
+
+      // Wire up search input
+      if (searchEl) searchEl.addEventListener('input', filterPubs);
+    })();
+</script>
+</body>
+</html>
