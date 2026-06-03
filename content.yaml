@@ -1,0 +1,616 @@
+# ============================================================
+#  content.yaml — Edit this file to update your website
+#  After editing, run:  uv run python3 build.py
+# ============================================================
+
+
+# ------------------------------------------------------------
+#  SITE META
+# ------------------------------------------------------------
+site:
+  title: "Sourav Bhattacharya — AI Researcher & Technology Leader"
+  description: >
+    Personal website of Sourav Bhattacharya — AI Researcher & Technology Leader
+    with 12+ years of industry experience. Currently GenAI Research Director at NatWest Group.
+
+
+# ------------------------------------------------------------
+#  PROFILE  (hero / about section)
+# ------------------------------------------------------------
+profile:
+  name_main: "Sourav"
+  name_highlight: "Bhattacharya"
+  title: "AI Researcher & Technology Leader"
+  location: "Cambridge, UK"
+  bio: >
+    AI researcher and technology leader with a track record of turning fundamental
+    research into products used by millions. Currently GenAI Research Director at
+    NatWest Group, building the Chief AI Research Office and leading work on
+    Conversational AI for banking — spanning text, audio, and embodied intelligence.
+    Previously Director of Research and Head of On-Device AI at Samsung AI Center,
+    Cambridge, shipping generative AI, ASR, and audio intelligence features across
+    the Samsung Galaxy smartphone lineup.
+  photo: "photo.jpg"   # place your photo file next to index.html
+
+  # Key numbers shown beneath the title
+  stats:
+    - value: "12+"
+      label: "Years Experience (Post PhD)"
+    - value: "90+"
+      label: "Publications"
+    - value: "5,600+"
+      label: "Citations"
+    - value: "h-27"
+      label: "h-index"
+
+  # Buttons in the hero
+  cta_primary:
+    label: "View Experience"
+    href: "#experience"
+  cta_secondary:
+    label: "Download CV"
+    href: "Sourav_Bhattacharya_CV.pdf"
+
+  # Social / contact links
+  social:
+    linkedin: "https://www.linkedin.com/in/sourav-bhattacharya-3b163218/"
+    scholar:  "https://scholar.google.com/citations?user=EU-ESvsAAAAJ&hl=en"
+    email:    "bsourav@gmail.com"
+    github:   ""   # add your GitHub URL if desired
+
+
+# ------------------------------------------------------------
+#  SKILLS
+# ------------------------------------------------------------
+skills:
+  - category: "Research"
+    title: "AI / ML"
+    tags: [LLMs, Fine-tuning, RL Optimisation, On-Device AI, Agentic AI]
+
+  - category: "Domain"
+    title: "Audio & Speech"
+    tags: [ASR, TTS, Speech Enhancement, Audio Intelligence]
+
+  - category: "Domain"
+    title: "Embedded ML"
+    tags: [Model Compression, Pruning, Quantisation, Low-latency Inference]
+
+  - category: "Programming"
+    title: "Languages"
+    tags: [Python, PyTorch, TensorFlow, C/C++, Matlab]
+
+  - category: "Systems"
+    title: "Infrastructure"
+    tags: [Distributed Systems, IoT Platforms, Mobile Systems, Wearables]
+
+  - category: "Leadership"
+    title: "Management"
+    tags: [Research Strategy, Team Building, Cross-cultural Teams, Industry Partnerships]
+
+
+# ------------------------------------------------------------
+#  EXPERIENCE
+#  Grouped by company. Each company has one or more roles listed
+#  under `positions` (most recent first). The company's overall
+#  tenure span goes in `period`; each position has its own period.
+#  Set `current: true` on the company that is your current employer.
+# ------------------------------------------------------------
+experience:
+  - company: "NatWest Group"
+    location: "Edinburgh / London / Cambridge, UK"
+    period: "Oct 2025 – Present"
+    current: true
+    positions:
+      - role: "GenAI Research Director"
+        period: "Oct 2025 – Present"
+        bullets:
+          - >
+            Founded and now lead the Chief AI Research Office at NatWest Group, setting
+            the research agenda for Conversational AI in banking — covering text, audio,
+            and embodied intelligence.
+          - >
+            Manage a team of 12 researchers working on LLMs, fine-tuning via supervised
+            and reinforcement learning, RL optimisation, and low-latency inference.
+          - >
+            Drive the long-term GenAI strategy end-to-end: from research roadmap through
+            to production deployment, working across product, engineering, and risk.
+          - >
+            Build university and industry research partnerships to advance responsible,
+            enterprise-grade conversational AI.
+
+  - company: "Samsung AI Center"
+    location: "Cambridge, UK"
+    period: "Oct 2018 – Sep 2025"
+    positions:
+      - role: "Director of Research & Head of On-Device AI"
+        period: "Mar 2025 – Sep 2025"
+        bullets:
+          - "Led a team of 18 researchers and interns across generative AI (large vision models), distributed systems, and audio intelligence."
+          - "Partnered with Samsung business units to translate research into features shipped to millions of users worldwide."
+          - "Represented the research organisation in senior strategy forums, aligning the AI research roadmap with hardware and product timelines."
+
+      - role: "Head of On-Device AI"
+        period: "Mar 2023 – Feb 2025"
+        bullets:
+          - "Commercialised a single-step, on-device super-resolution model (4×) on Galaxy S25 AI-phone series as part of the Gallery."
+          - "Commercialised a diffusion-based on-device Ambient Wallpaper in Galaxy S24, Flip-6, and Fold-6 devices."
+          - "Commercialised an error-correcting deep neural network for the under-display camera in Fold-5 smartphones."
+
+      - role: "Principal Research Scientist"
+        period: "Mar 2021 – Feb 2023"
+        bullets:
+          - "Led a team of 5 researchers in embedded machine learning."
+          - >
+            Shipped personalised sound enhancement on Galaxy S23 — an on-device ASR
+            system now running on over 10 million Samsung smartphones.
+
+      - role: "Senior Research Scientist"
+        period: "Oct 2018 – Feb 2021"
+        bullets:
+          - "Developed multi-task training methods for behaviour monitoring and ASR, including work on Samsung Bixby."
+          - "Invented DeepX — enabling cloud-scale DNN training on resource-constrained IoT devices via variable precision, sparse representations, and pruning."
+
+  - company: "Nokia Bell Labs"
+    location: "Cambridge, UK"
+    period: "Sep 2016 – Sep 2018"
+    positions:
+      - role: "Research Scientist"
+        period: "Sep 2016 – Sep 2018"
+        bullets:
+          - "Developed neural TTS vocoder models and built demonstration systems showcasing their capabilities."
+          - "Post-doctoral research in ubiquitous and pervasive computing, focusing on mobile sensing and context awareness."
+
+  - company: "Aalto University"
+    location: "Espoo, Finland"
+    period: "Sep 2014 – Aug 2016"
+    positions:
+      - role: "Post-Doctoral Researcher"
+        period: "Sep 2014 – Aug 2016"
+        bullets:
+          - "Research on adversarial machine learning and robust AI systems for ubiquitous computing environments."
+          - "Affiliated with the Helsinki Institute for Information Technology (HIIT)."
+
+
+# ------------------------------------------------------------
+#  RESEARCH HIGHLIGHTS  (deployed / flagship projects)
+# ------------------------------------------------------------
+research:
+  - icon: "📱"
+    title: "On-Device Super-Resolution (Galaxy S25)"
+    description: >
+      Single-step 4× super-resolution model running entirely on-device as part
+      of the Samsung Gallery. Deployed on the Galaxy S25 AI-phone series.
+    tags: [Generative AI, On-Device ML, Computer Vision]
+
+  - icon: "🖼️"
+    title: "Ambient Wallpaper (Galaxy S24 / Fold-6)"
+    description: >
+      Diffusion-based on-device personalised wallpaper generation that adapts
+      images to weather and time of day. Shipped in Galaxy S24, Flip-6, and Fold-6.
+    tags: [Diffusion Models, On-Device AI, Personalisation]
+
+  - icon: "🎙️"
+    title: "Personalised Sound Enhancement (Galaxy S23)"
+    description: >
+      Speech recognition system that isolates and clarifies human voices in
+      noisy environments. Deployed on over 10 million Samsung smartphones.
+    tags: [ASR, Speech Enhancement, Edge AI]
+
+  - icon: "🏦"
+    title: "Conversational AI for Banking (NatWest)"
+    description: >
+      Building the Chief AI Research Office at NatWest Group — LLM-based
+      conversational AI covering text, audio, and embodied intelligence for
+      enterprise banking services.
+    tags: [LLMs, RLHF, Conversational AI, FinTech]
+
+  - icon: "⚡"
+    title: "DeepX — Efficient DNN on IoT"
+    description: >
+      Pioneered an approach for cloud-scale DNN training on limited IoT platforms
+      supporting variable precision, sparse representations, and pruning.
+    tags: [Model Compression, IoT, Sparse Networks]
+
+  - icon: "📷"
+    title: "Under-Display Camera DNN (Fold-5)"
+    description: >
+      Error-correcting and efficient deep neural network for the under-display
+      camera, improving image quality on Samsung Galaxy Fold-5 smartphones.
+    tags: [Computer Vision, On-Device AI, Image Restoration]
+
+
+# ------------------------------------------------------------
+#  PUBLICATIONS
+#  tags: speech | vision | mobile | llm   (space-separated)
+# ------------------------------------------------------------
+publications:
+  - year: 2026
+    title: "HierarchicalPrune: Position-aware Compression for Large-Scale Diffusion Models"
+    authors: "Y.D. Kwon, R. Li, S. Li, D. Li, **S. Bhattacharya**, S.I. Venieris"
+    venue: "AAAI 2026"
+    tags: "vision mobile"
+
+  - year: 2025
+    title: "Upcycling Text-to-Image Diffusion Models for Multi-Task Capabilities"
+    authors: "R. Chavhan, A. Mehrotra, M. Chadwick, A.G. Ramos, L. Morreale, M. Noroozi, **S. Bhattacharya**"
+    venue: "ICML 2025"
+    tags: "vision"
+
+  - year: 2025
+    title: "EDiT: Efficient Diffusion Transformers with Linear Compressed Attention"
+    authors: "P. Becker, A. Mehrotra, R. Chavhan, M. Chadwick, L. Morreale, M. Noroozi, A.G. Ramos, **S. Bhattacharya**"
+    venue: "ICCV 2025"
+    tags: "vision"
+
+  - year: 2025
+    title: "Linear Time Complexity Conformers with SummaryMixing for Streaming Speech Recognition"
+    authors: "T. Parcollet, R. van Dalen, S. Zhang, **S. Bhattacharya**"
+    venue: "ICASSP 2025"
+    tags: "speech"
+
+  - year: 2025
+    title: "Evaluation of LLMs in Speech is Often Flawed: Test Set Contamination in LLMs for Speech Recognition"
+    authors: "Y. Tseng, T. Parcollet, R. van Dalen, S. Zhang, **S. Bhattacharya**"
+    venue: "arXiv 2025"
+    tags: "speech llm"
+
+  - year: 2025
+    title: "Robust Unsupervised Adaptation of a Speech Recogniser Using Entropy Minimisation and Speaker Codes"
+    authors: "R.C. van Dalen, S. Zhang, T. Parcollet, **S. Bhattacharya**"
+    venue: "arXiv 2025"
+    tags: "speech"
+
+  - year: 2025
+    title: "Efficient High-Resolution Image Editing with Hallucination-Aware Loss and Adaptive Tiling"
+    authors: "Y.D. Kwon, A. Mehrotra, M. Chadwick, A.G. Ramos, **S. Bhattacharya**"
+    venue: "arXiv 2025"
+    tags: "vision"
+
+  - year: 2025
+    title: "FraQAT: Quantization Aware Training with Fractional Bits"
+    authors: "L. Morreale, A.G.C.P. Ramos, M. Chadwick, M. Noroozi, R. Chavhan, A. Mehrotra, **S. Bhattacharya**"
+    venue: "arXiv 2025"
+    tags: "mobile vision"
+
+  - year: 2025
+    title: "Benchmarking Rotary Position Embeddings for Automatic Speech Recognition"
+    authors: "S. Zhang, T. Parcollet, R. van Dalen, **S. Bhattacharya**"
+    venue: "arXiv 2025"
+    tags: "speech"
+
+  - year: 2024
+    title: "MobileQuant: Mobile-Friendly Quantization for On-Device Language Models"
+    authors: "F. Tan, R. Lee, L. Dudziak, S.X. Hu, **S. Bhattacharya**, T. Hospedales, G. Tzimiropoulos, B. Martinez"
+    venue: "EMNLP 2024"
+    tags: "llm mobile"
+
+  - year: 2024
+    title: "SummaryMixing: A Linear-Complexity Alternative to Self-Attention for Speech Recognition and Understanding"
+    authors: "T. Parcollet, R. van Dalen, S. Zhang, **S. Bhattacharya**"
+    venue: "Interspeech 2024"
+    tags: "speech"
+
+  - year: 2024
+    title: "Linear-Complexity Self-Supervised Learning for Speech Processing"
+    authors: "S. Zhang, T. Parcollet, R. van Dalen, **S. Bhattacharya**"
+    venue: "arXiv 2024"
+    tags: "speech"
+
+  - year: 2023
+    title: "On the (In)efficiency of Acoustic Feature Extractors for Self-Supervised Speech Representation Learning"
+    authors: "T. Parcollet, S. Zhang, R. van Dalen, A.G.C.P. Ramos, **S. Bhattacharya**"
+    venue: "Interspeech 2023"
+    tags: "speech"
+
+  - year: 2023
+    title: "Real-Time Personalised Speech Enhancement Transformers with Dynamic Cross-attended Speaker Representations"
+    authors: "S. Zhang, M. Chadwick, A.G.C.P. Ramos, T. Parcollet, R. van Dalen, **S. Bhattacharya**"
+    venue: "Interspeech 2023"
+    tags: "speech"
+
+  - year: 2023
+    title: "Resource Efficient Self-Supervised Learning for Speech Recognition"
+    authors: "A. Mehrotra, A.G.C.P. Ramos, N.D. Lane, **S. Bhattacharya**"
+    venue: "arXiv 2023"
+    tags: "speech"
+
+  - year: 2023
+    title: "Fast Inference Through the Reuse of Attention Maps in Diffusion Models"
+    authors: "R. Hunter, L. Dudziak, M.S. Abdelfattah, A. Mehrotra, **S. Bhattacharya**, H. Wen"
+    venue: "arXiv 2023"
+    tags: "vision"
+
+  - year: 2022
+    title: "Conditioning Sequence-to-Sequence Networks with Learned Activations"
+    authors: "A.G.C.P. Ramos, A. Mehrotra, N.D. Lane, **S. Bhattacharya**"
+    venue: "ICLR 2022"
+    tags: "speech llm"
+
+  - year: 2022
+    title: "Cross-Attention is All You Need: Real-Time Streaming Transformers for Personalised Speech Enhancement"
+    authors: "S. Zhang, M. Chadwick, A.G.C.P. Ramos, **S. Bhattacharya**"
+    venue: "arXiv 2022"
+    tags: "speech"
+
+  - year: 2021
+    title: "NAS-Bench-ASR: Reproducible Neural Architecture Search for Speech Recognition"
+    authors: "A. Mehrotra, A.G.C.P. Ramos, **S. Bhattacharya**, L. Dudziak, R. Vipperla, T. Chau, M.S. Abdelfattah, S. Ishtiaq, N.D. Lane"
+    venue: "ICLR 2021"
+    tags: "speech"
+
+  - year: 2021
+    title: "Defensive Tensorization: Randomized Tensor Parametrization for Robust Neural Networks"
+    authors: "A. Bulat, J. Kossaifi, **S. Bhattacharya**, Y. Panagakis, T. Hospedales, G. Tzimiropoulos, N.D. Lane, M. Pantic"
+    venue: "BMVC 2021"
+    tags: "mobile"
+
+  - year: 2020
+    title: "Countering Acoustic Adversarial Attacks in Microphone-Equipped Smart Home Devices"
+    authors: "**S. Bhattacharya**, D. Manousakas, A. Ramos, S. Venieris, N. Lane, C. Mascolo"
+    venue: "IMWUT 2020"
+    tags: "speech mobile"
+
+  - year: 2020
+    title: "Augmenting Conversational Agents with Ambient Acoustic Contexts"
+    authors: "C. Park, C. Min, **S. Bhattacharya**, F. Kawsar"
+    venue: "MobileHCI 2020"
+    tags: "speech mobile"
+
+  - year: 2020
+    title: "Dynamic Distributed Edge Resource Provisioning via Online Learning across Timescales"
+    authors: "W. You, L. Jiao, **S. Bhattacharya**, Y. Zhang"
+    venue: "IEEE SECON 2020"
+    tags: "mobile"
+
+  - year: 2020
+    title: "Iterative Compression of End-to-End ASR Model using AutoML"
+    authors: "A. Mehrotra, J. Yeo, Y. Lee, R. Vipperla, M.S. Abdelfattah, **S. Bhattacharya** et al."
+    venue: "arXiv 2020"
+    tags: "speech"
+
+  - year: 2020
+    title: "Bunched LPCNet: Vocoder for Low-Cost Neural Text-to-Speech Systems"
+    authors: "R. Vipperla, S. Park, K. Choo, S. Ishtiaq, K. Min, **S. Bhattacharya** et al."
+    venue: "arXiv 2020"
+    tags: "speech"
+
+  - year: 2020
+    title: "Learning to Listen On-Device: Present and Future Perspectives of On-Device ASR"
+    authors: "R. Vipperla, S. Ishtiaq, R. Li, **S. Bhattacharya**, I. Leontiadis, N.D. Lane"
+    venue: "GetMobile 2020"
+    tags: "speech mobile"
+
+  - year: 2019
+    title: "MobiSR: Efficient On-Device Super-Resolution through Heterogeneous Mobile Processors"
+    authors: "R. Lee, S.I. Venieris, L. Dudziak, **S. Bhattacharya**, N.D. Lane"
+    venue: "MobiCom 2019"
+    tags: "vision mobile"
+
+  - year: 2019
+    title: "AudiDoS: Real-Time Denial-of-Service Adversarial Attacks on Deep Audio Models"
+    authors: "T. Gong, A.G.C.P. Ramos, **S. Bhattacharya**, A. Mathur, F. Kawsar"
+    venue: "ICMLA 2019"
+    tags: "speech mobile"
+
+  - year: 2018
+    title: "Multimodal Deep Learning for Activity and Context Recognition"
+    authors: "V. Radu, C. Tong, **S. Bhattacharya**, N.D. Lane, C. Mascolo, M.K. Marina, F. Kawsar"
+    venue: "IMWUT 2018"
+    tags: "mobile"
+
+  - year: 2018
+    title: "Deterministic Binary Filters for Convolutional Neural Networks"
+    authors: "V.W.-S. Tseng, **S. Bhattacharya**, J. Fernández-Marqués, M. Alizadeh, C. Tong, N.D. Lane"
+    venue: "IJCAI 2018"
+    tags: "mobile"
+
+  - year: 2018
+    title: "Using Deep Data Augmentation Training to Address Software and Hardware Heterogeneities in Wearable and Smartphone Sensing"
+    authors: "A. Mathur, T. Zhang, **S. Bhattacharya**, P. Veličković et al."
+    venue: "IPSN 2018"
+    tags: "mobile"
+
+  - year: 2018
+    title: "Cross-modal Recurrent Models for Weight Objective Prediction from Multimodal Time-series Data"
+    authors: "P. Veličković, L. Karazija, N.D. Lane, **S. Bhattacharya** et al."
+    venue: "PervasiveHealth 2018"
+    tags: "mobile"
+
+  - year: 2018
+    title: "On-the-Fly Deterministic Binary Filters for Memory Efficient Keyword Spotting on Embedded Devices"
+    authors: "J. Fernández-Marqués, V.T.-S. Tseng, **S. Bhattacharya**, N.D. Lane"
+    venue: "EMDL @ MobiSys 2018"
+    tags: "speech mobile"
+
+  - year: 2018
+    title: "Monitoring Daily Activities of Multiple Sclerosis Patients with Connected Health Devices"
+    authors: "**S. Bhattacharya**, A.G.C.P. Ramos, F. Kawsar, N.D. Lane et al."
+    venue: "UbiComp 2018"
+    tags: "mobile"
+
+  - year: 2017
+    title: "DeepEye: Resource Efficient Local Execution of Multiple Deep Vision Models using Wearable Commodity Hardware"
+    authors: "A. Mathur, N.D. Lane, **S. Bhattacharya**, A. Boran, C. Forlivesi, F. Kawsar"
+    venue: "MobiSys 2017"
+    tags: "vision mobile"
+
+  - year: 2017
+    title: "Squeezing Deep Learning into Mobile and Embedded Devices"
+    authors: "N.D. Lane, **S. Bhattacharya**, A. Mathur, P. Georgiev, C. Forlivesi, F. Kawsar"
+    venue: "IEEE Pervasive Computing 2017"
+    tags: "mobile"
+
+  - year: 2017
+    title: "Low-resource Multi-task Audio Sensing via Shared Deep Neural Network Representations"
+    authors: "P. Georgiev, **S. Bhattacharya**, N.D. Lane, C. Mascolo"
+    venue: "IMWUT 2017"
+    tags: "speech mobile"
+
+  - year: 2017
+    title: "Scaling Health Analytics to Millions Without Compromising Privacy using Deep Distributed Behavior Models"
+    authors: "P. Veličković, N.D. Lane, **S. Bhattacharya** et al."
+    venue: "PervasiveHealth 2017"
+    tags: "mobile"
+
+  - year: 2016
+    title: "Sparsification and Separation of Deep Learning Layers for Constrained Resource Inference on Wearables"
+    authors: "**S. Bhattacharya**, N.D. Lane"
+    venue: "SenSys 2016"
+    tags: "mobile"
+
+  - year: 2016
+    title: "DeepX: A Software Accelerator for Low-Power Deep Learning Inference on Mobile Devices"
+    authors: "N.D. Lane, **S. Bhattacharya**, P. Georgiev, C. Forlivesi, L. Jiao, L. Qendro, F. Kawsar"
+    venue: "IPSN 2016"
+    tags: "mobile"
+
+
+  - year: 2016
+    title: "From Smart to Deep: Robust Activity Recognition on Smartwatches using Deep Learning"
+    authors: "**S. Bhattacharya**, N.D. Lane"
+    venue: "PerCom 2016"
+    tags: "mobile"
+
+  - year: 2016
+    title: "Towards Multimodal Deep Learning for Activity Recognition on Mobile Devices"
+    authors: "V. Radu, N.D. Lane, **S. Bhattacharya**, C. Mascolo, M.K. Marina, F. Kawsar"
+    venue: "UbiComp 2016"
+    tags: "mobile"
+
+  - year: 2016
+    title: "DXTK: Enabling Resource-Efficient Deep Learning on Mobile and Embedded Devices"
+    authors: "N.D. Lane, **S. Bhattacharya**, A. Mathur, C. Forlivesi, F. Kawsar"
+    venue: "MobiCASE 2016"
+    tags: "mobile"
+
+  - year: 2016
+    title: "Activity Recognition on Smart Devices: Dealing with Diversity in the Wild"
+    authors: "H. Blunck, **S. Bhattacharya**, A. Stisen et al."
+    venue: "GetMobile 2016"
+    tags: "mobile"
+
+  - year: 2015
+    title: "Smart Devices are Different: Assessing and Mitigating Mobile Sensing Heterogeneities for Activity Recognition"
+    authors: "A. Stisen, H. Blunck, **S. Bhattacharya** et al."
+    venue: "SenSys 2015"
+    tags: "mobile"
+
+  - year: 2015
+    title: "An Early Resource Characterization of Deep Learning on Wearables, Smartphones and IoT Devices"
+    authors: "N.D. Lane, **S. Bhattacharya**, P. Georgiev, C. Forlivesi, F. Kawsar"
+    venue: "IoT-App @ SenSys 2015"
+    tags: "mobile"
+
+  - year: 2015
+    title: "LookAhead: Augmenting Crowdsourced Website Reputation Systems with Predictive Modeling"
+    authors: "**S. Bhattacharya**, O. Huhta, N. Asokan"
+    venue: "TRUST 2015"
+    tags: "mobile"
+
+  - year: 2015
+    title: "Checksum Gestures: Continuous Gestures as an Out-of-Band Channel for Secure Pairing"
+    authors: "I. Ahmed, Y. Ye, **S. Bhattacharya**, N. Asokan, G. Jacucci, P. Nurmi, S. Tarkoma"
+    venue: "UbiComp 2015"
+    tags: "mobile"
+
+  - year: 2014
+    title: "Using Unlabeled Data in a Sparse-Coding Framework for Human Activity Recognition"
+    authors: "**S. Bhattacharya**, P. Nurmi, N. Hammerla, T. Plötz"
+    venue: "Pervasive and Mobile Computing 2014"
+    tags: "mobile"
+
+  - year: 2014
+    title: "Robust and Energy-Efficient Trajectory Tracking for Mobile Devices"
+    authors: "**S. Bhattacharya**, H. Blunck, M.B. Kjærgaard, P. Nurmi"
+    venue: "IEEE Trans. Mobile Computing 2014"
+    tags: "mobile"
+
+  - year: 2014
+    title: "The Company You Keep: Mobile Malware Infection Rates and Inexpensive Risk Indicators"
+    authors: "H.T.T. Truong, E. Lagerspetz, P. Nurmi, A.J. Oliner, S. Tarkoma, N. Asokan, **S. Bhattacharya**"
+    venue: "WWW 2014"
+    tags: "mobile"
+
+  - year: 2013
+    title: "Gaussian Process-Based Predictive Modeling for Bus Ridership"
+    authors: "**S. Bhattacharya**, S. Phithakkitnukoon, P. Nurmi, A. Klami, M. Veloso, C. Bento"
+    venue: "UbiComp Adjunct 2013"
+    tags: "mobile"
+
+  - year: 2013
+    title: "Automatic Correction of Annotation Boundaries in Activity Datasets by Class Separation Maximization"
+    authors: "R. Kirkham, A. Khan, **S. Bhattacharya**, N. Hammerla et al."
+    venue: "UbiComp Adjunct 2013"
+    tags: "mobile"
+
+  - year: 2011
+    title: "Energy-Efficient Trajectory Tracking for Mobile Devices"
+    authors: "M.B. Kjærgaard, **S. Bhattacharya**, H. Blunck, P. Nurmi"
+    venue: "MobiSys 2011"
+    tags: "mobile"
+
+  - year: 2011
+    title: "Influence of Landmark-Based Navigation Instructions on User Attention in Indoor Smart Spaces"
+    authors: "P. Nurmi, A. Salovaara, **S. Bhattacharya**, T. Pulkkinen, G. Kahl"
+    venue: "IUI 2011"
+    tags: "mobile"
+
+  - year: 2010
+    title: "A Grid-Based Algorithm for On-Device GSM Positioning"
+    authors: "P. Nurmi, **S. Bhattacharya**, J. Kukkonen"
+    venue: "UbiComp 2010"
+    tags: "mobile"
+
+  - year: 2008
+    title: "Identifying Meaningful Places: The Non-Parametric Way"
+    authors: "P. Nurmi, **S. Bhattacharya**"
+    venue: "Pervasive 2008"
+    tags: "mobile"
+
+  - year: 2008
+    title: "Markov Property of Continuous Dislocation Band Propagation"
+    authors: "A. Chatterjee, A. Sarkar, **S. Bhattacharya**, P. Mukherjee, N. Gayathri, P. Barat"
+    venue: "Physics Letters A 2008"
+    tags: ""
+
+  - year: 2006
+    title: "A Survey on Different Video Watermarking Techniques and Comparative Analysis with H.264/AVC"
+    authors: "**S. Bhattacharya**, T. Chattopadhyay, A. Pal"
+    venue: "IEEE ISCE 2006"
+    tags: "vision mobile"
+
+
+# ------------------------------------------------------------
+#  EDUCATION
+# ------------------------------------------------------------
+education:
+  - degree: "PhD in Computer Science"
+    institution: "University of Helsinki"
+    location: "Helsinki, Finland"
+    year: "2014"
+    detail: "Thesis: \"Continuous Context Inference on Mobile Platforms\""
+
+  - degree: "MSc in Computer Science"
+    institution: "University of Helsinki"
+    location: "Helsinki, Finland"
+    year: "2009"
+    detail: "Thesis: \"Place Identification : A Comparative Study\""
+
+  - degree: "B. Tech. in Compuer Science and Engineering"
+    institution: "Institue of Engineering and Management (IEM), WBUT"
+    location: "Kolkata, India"
+    year: "2005"
+    detail: "Top 5% of the graduating class"
+
+
+# ------------------------------------------------------------
+#  CONTACT
+# ------------------------------------------------------------
+contact:
+  heading: "Get in touch"
+  intro: >
+    Always happy to discuss research collaborations, speaking engagements,
+    or ideas at the frontier of AI.
+  email: "bsourav@gmail.com"
+  location: "Cambridge, UK"
+  form_placeholder_subject: "Research collaboration / Speaking / etc."
