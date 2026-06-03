@@ -172,6 +172,14 @@ experience:
 #  RESEARCH HIGHLIGHTS  (deployed / flagship projects)
 # ------------------------------------------------------------
 research:
+  - icon: "🏦"
+    title: "Conversational AI for Banking (NatWest)"
+    description: >
+      Building the Chief AI Research Office at NatWest Group — LLM-based
+      conversational AI covering text, audio, and embodied intelligence for
+      enterprise banking services.
+    tags: [LLMs, RLHF, Conversational AI, FinTech]
+
   - icon: "📱"
     title: "On-Device Super-Resolution (Galaxy S25)"
     description: >
@@ -193,13 +201,12 @@ research:
       noisy environments. Deployed on over 10 million Samsung smartphones.
     tags: [ASR, Speech Enhancement, Edge AI]
 
-  - icon: "🏦"
-    title: "Conversational AI for Banking (NatWest)"
+  - icon: "📷"
+    title: "Under-Display Camera DNN (Fold-5)"
     description: >
-      Building the Chief AI Research Office at NatWest Group — LLM-based
-      conversational AI covering text, audio, and embodied intelligence for
-      enterprise banking services.
-    tags: [LLMs, RLHF, Conversational AI, FinTech]
+      Error-correcting and efficient deep neural network for the under-display
+      camera, improving image quality on Samsung Galaxy Fold-5 smartphones.
+    tags: [Computer Vision, On-Device AI, Image Restoration]
 
   - icon: "⚡"
     title: "DeepX — Efficient DNN on IoT"
@@ -207,13 +214,6 @@ research:
       Pioneered an approach for cloud-scale DNN training on limited IoT platforms
       supporting variable precision, sparse representations, and pruning.
     tags: [Model Compression, IoT, Sparse Networks]
-
-  - icon: "📷"
-    title: "Under-Display Camera DNN (Fold-5)"
-    description: >
-      Error-correcting and efficient deep neural network for the under-display
-      camera, improving image quality on Samsung Galaxy Fold-5 smartphones.
-    tags: [Computer Vision, On-Device AI, Image Restoration]
 
 
 # ------------------------------------------------------------
