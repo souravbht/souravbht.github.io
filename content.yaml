@@ -141,25 +141,25 @@ experience:
       - role: "Senior Research Scientist"
         period: "Oct 2018 – Feb 2021"
         bullets:
-          - "Developed multi-task training methods for behaviour monitoring and ASR, including work on Samsung Bixby."
-          - "Invented DeepX — enabling cloud-scale DNN training on resource-constrained IoT devices via variable precision, sparse representations, and pruning."
+          - "Developed multi-task training methods for behaviour monitoring and ASR, including work on Samsung Bixby."          
+          - "Developed neural TTS vocoder models and built demonstration systems showcasing their capabilities."
 
   - company: "Nokia Bell Labs"
     location: "Cambridge, UK"
-    period: "Sep 2016 – Sep 2018"
+    period: "Feb 2015 – Sep 2018"
     positions:
       - role: "Research Scientist"
-        period: "Sep 2016 – Sep 2018"
-        bullets:
-          - "Developed neural TTS vocoder models and built demonstration systems showcasing their capabilities."
+        period: "Feb 2015 – Sep 2018"
+        bullets:          
+          - "Invented DeepX — enabling cloud-scale DNN training on resource-constrained IoT devices via variable precision, sparse representations, and pruning."
           - "Post-doctoral research in ubiquitous and pervasive computing, focusing on mobile sensing and context awareness."
 
   - company: "Aalto University"
     location: "Espoo, Finland"
-    period: "Sep 2014 – Aug 2016"
+    period: "Sep 2014 – Jan 2015"
     positions:
       - role: "Post-Doctoral Researcher"
-        period: "Sep 2014 – Aug 2016"
+        period: "Sep 2014 – Jan 2015"
         bullets:
           - "Research on adversarial machine learning and robust AI systems for ubiquitous computing environments."
           - "Affiliated with the Helsinki Institute for Information Technology (HIIT)."
