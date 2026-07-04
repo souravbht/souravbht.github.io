@@ -424,7 +424,7 @@ def build_publications(pubs: list, scholar_url: str, stats: list = None) -> str:
       <p class="section-label reveal">Academia</p>
       <h2 class="section-title reveal">Publications</h2>
       <p class="section-desc reveal">
-        {total} papers at premier ML, systems, and HCI venues.{stats_str}
+        {total} papers at premier ML, systems, and UbiComp venues.{stats_str}
       </p>
 
       <!-- Search + filter controls (wired up by JS below) -->
